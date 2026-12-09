@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Instagram Video Controls",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Barra de progresso, tempo do vídeo e velocidade (0.5x a 2x) nos vídeos do Instagram",
   "icons": {
     "16": "icon16.png",

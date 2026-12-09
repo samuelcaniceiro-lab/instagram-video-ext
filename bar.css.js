@@ -95,4 +95,25 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .menu button { padding: 7px 10px; justify-content: flex-start; font-variant-numeric: tabular-nums; }
 .menu button:hover { background: rgba(255,255,255,.14); }
 .menu button.active { color: #0095f6; }
+
+/* Stories: camada de clique sobre as barrinhas do topo */
+.segs {
+  position: fixed; pointer-events: auto; cursor: pointer;
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+}
+.segs.off { display: none; }
+.segs.busy { cursor: progress; }
+.seg-hl {
+  position: absolute; border-radius: 2px;
+  background: rgba(255,255,255,.85); box-shadow: 0 0 4px rgba(0,0,0,.4);
+  opacity: 0; transition: opacity .1s;
+}
+.seg-tip {
+  position: absolute; top: calc(100% + 4px); transform: translateX(-50%);
+  padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  background: rgba(28,28,28,.9); font-variant-numeric: tabular-nums;
+  opacity: 0; transition: opacity .1s; pointer-events: none;
+}
+.segs.hover .seg-hl, .segs.hover .seg-tip { opacity: 1; }
 `;

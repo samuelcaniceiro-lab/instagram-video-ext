@@ -8,6 +8,7 @@ Extensão do Chrome que coloca nos vídeos do Instagram (feed, Reels, posts aber
 - **Tempo** atual e total do vídeo.
 - **Play/pause**.
 - **Velocidade** 0.5x · 1x · 1.5x · 2x: clique para escolher na lista; clique direito ou segurar alterna para a próxima.
+- **Pular stories**: clique numa das barrinhas do topo dos Stories para ir direto àquele story (passe o mouse para ver o número).
 - A barra aparece com o mouse sobre o vídeo e recolhe sozinha, deixando só uma linha fina de progresso. Nos Stories ela fica acima da caixa de responder e abre só na faixa de baixo do vídeo.
 
 ## Instalação

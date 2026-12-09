@@ -87,7 +87,26 @@ var IGVC = (function () {
     return { left, top, right, bottom, width: right - left, height: bottom - top };
   }
 
-  return { SPEEDS, formatTime, nextSpeed, ratioFromX, pickTarget, barLift, inBottomBand, clipRect };
+  // Stories: índice da barrinha sob x (a mais próxima, se cair num vão). segs: [{left, right}]
+  function segmentAt(x, segs) {
+    let best = -1;
+    let bestDist = Infinity;
+    segs.forEach((s, i) => {
+      const d = x < s.left ? s.left - x : x > s.right ? x - s.right : 0;
+      if (d < bestDist) { best = i; bestDist = d; }
+    });
+    return best;
+  }
+
+  // Stories: qual é o atual, pelo preenchimento (0..1) de cada barrinha. Os já vistos estão
+  // cheios; o atual é o primeiro que não está. Todos cheios → o último.
+  function currentSegment(fills) {
+    if (!fills.length) return -1;
+    const i = fills.findIndex((f) => f < 0.98);
+    return i === -1 ? fills.length - 1 : i;
+  }
+
+  return { SPEEDS, formatTime, nextSpeed, ratioFromX, pickTarget, barLift, inBottomBand, clipRect, segmentAt, currentSegment };
 })();
 
 if (typeof module !== 'undefined') module.exports = IGVC;
